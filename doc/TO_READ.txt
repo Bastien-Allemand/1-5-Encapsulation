@@ -1,0 +1,131 @@
+*doc auto-gen from GPT 4o*
+
+help
+Utilisation de la classe Window
+===============================
+
+La classe `Window` est une classe abstraite qui permet de créer et de gérer une fenêtre dans une application graphique. Voici comment vous pouvez l'utiliser :
+
+1. **Création d'une fenêtre :**
+   Vous pouvez créer une fenêtre en utilisant l'une des méthodes `Create`. Par exemple :
+Window* window = new DerivedWindowClass(); window->Create("My Window", 100, 100, 800, 600);
+
+      Vous pouvez également utiliser des objets `Vector2` ou `Rect` pour spécifier la position et la taille :
+Vector2 position = {100, 100}; Vector2 size = {800, 600}; window->Create("My Window", position, size);
+   
+2. **Gestion de la fenêtre :**
+   Vous pouvez définir la position et la taille de la fenêtre en utilisant les méthodes `setPosition` et `setSize` :
+window->setPosition(200, 200); window->setSize(1024, 768);
+
+      Vous pouvez également utiliser un objet `Rect` pour définir la position et la taille en une seule fois :
+Rect rect = {200, 200, 1024, 768}; window->setRect(rect);
+
+3. **Création d'éléments graphiques :**
+   La classe `Window` permet de créer des textures, des sprites, des polices et des textes. Par exemple, pour créer une texture :
+Texture* texture = window->CreateTexture("path/to/texture.png", 0, 0, 100, 100);
+      Pour créer un sprite à partir de cette texture :
+Sprite* sprite = window->CreateSprite(texture, 50, 50, 100, 100);
+   
+4. **Affichage de la fenêtre :**
+   Pour dessiner des éléments dans la fenêtre, utilisez la méthode `draw` et pour rendre le contenu à l'écran, utilisez la méthode `render` :
+window->clear(); window->draw(sprite); window->render();
+   
+5. **Vérification de l'état de la fenêtre :**
+   Vous pouvez vérifier si la fenêtre est ouverte en utilisant la méthode `isOpen` :
+while (window->isOpen()) { // Logique de mise à jour et de rendu }
+   
+6. **Gestion des entrées :**
+   La classe `Window` est amie avec la classe `InputHandler`, ce qui permet de gérer les entrées utilisateur.
+
+Note : `DerivedWindowClass` doit être une classe dérivée de `Window` qui implémente les méthodes virtuelles pures.
+
+Utilisation de la classe Texture
+================================
+
+La classe `Texture` permet de gérer les textures dans une application graphique. Voici comment vous pouvez l'utiliser :
+
+1. **Création d'une texture :**
+   Vous pouvez créer une texture en utilisant l'une des méthodes `Create`. Par exemple :
+Texture* texture = new DerivedTextureClass(); texture->Create(window, "path/to/texture.png", 0, 0, 100, 100);
+   
+   Vous pouvez également utiliser des objets `Vector2` ou `Rect` pour spécifier la position et la taille :
+Vector2 position = {0, 0}; Vector2 size = {100, 100}; texture->Create(window, "path/to/texture.png", position, size);
+   
+   Ou encore :
+Rect rect = {0, 0, 100, 100}; texture->Create(window, "path/to/texture.png", rect);
+   
+
+2. **Chargement d'une texture à partir d'un fichier :**
+   Vous pouvez charger une texture à partir d'un fichier en utilisant les méthodes `loadFromFile` :
+texture->loadFromFile(window, "path/to/texture.png");
+   
+   Vous pouvez également utiliser une chaîne de caractères `std::string` :
+   
+std::string path = "path/to/texture.png"; texture->loadFromFile(window, path);
+
+3. **Gestion de la position et de la taille de la texture :**
+   Vous pouvez définir la position et la taille de la texture en utilisant les méthodes `setPosition` et `setSize` :
+texture->setPosition(window, 50, 50); texture->setSize(window, 200, 200);
+
+   Vous pouvez également utiliser des objets `Vector2` :
+Vector2 newPosition = {50, 50}; Vector2 newSize = {200, 200}; texture->setPosition(window, newPosition); texture->setSize(window, newSize);
+
+   Ou encore un objet `Rect` :
+Rect newRect = {50, 50, 200, 200}; texture->setRect(window, newRect);
+
+
+4. **Récupération de la position et de la taille de la texture :**
+   Vous pouvez obtenir la position et la taille de la texture en utilisant les méthodes `getPosition`, `getSize` et `getRect` :
+Vector2 position = texture->getPosition(); Vector2 size = texture->getSize(); Rect rect = texture->getRect();
+   
+
+Note : `DerivedTextureClass` doit être une classe dérivée de `Texture` qui implémente les méthodes virtuelles pures.
+
+Utilisation de la classe Sprite
+===============================
+
+La classe `Sprite` permet de gérer les sprites dans une application graphique. Voici comment vous pouvez l'utiliser :
+
+1. **Création d'un sprite :**
+Sprite* sprite = new DerivedSpriteClass(); sprite->Create(window, texture, 0, 0, 100, 100);
+
+   Vous pouvez créer un sprite en utilisant l'une des méthodes `Create`. Par exemple :
+Vector2 position = {0, 0}; Vector2 size = {100, 100}; sprite->Create(window, texture, position, size);
+   Ou encore :
+Rect rect = {0, 0, 100, 100}; sprite->Create(window, texture, rect);
+   
+2. **Définition de la texture du sprite :**
+   Vous pouvez définir la texture du sprite en utilisant la méthode `setTexture` :
+sprite->setTexture(window, texture);
+
+3. **Gestion de la position et de la taille du sprite :**
+   Vous pouvez définir la position et la taille du sprite en utilisant les méthodes `setPosition` et `setScale` :
+sprite->setPosition(window, 50, 50); sprite->setScale(window, 200, 200);
+      Vous pouvez également utiliser des objets `Vector2` :
+Vector2 newPosition = {50, 50}; Vector2 newSize = {200, 200}; sprite->setPosition(window, newPosition); sprite->setScale(window, newSize);
+   Ou encore un objet `Rect` :
+Rect newRect = {50, 50, 200, 200}; sprite->setRect(window, newRect);
+
+4. **Récupération de la position et de la taille du sprite :**
+   Vous pouvez obtenir la position et la taille du sprite en utilisant les méthodes `getPosition`, `getScale` et `getRect` :
+Vector2 position = sprite->getPosition(); Vector2 scale = sprite->getScale(); Rect rect = sprite->getRect();
+
+5. **Déplacement du sprite :**
+   Vous pouvez déplacer le sprite en utilisant les méthodes `move` :
+sprite->move(window, 10, 10);
+   Vous pouvez également utiliser un objet `Vector2` :
+Vector2 offset = {10, 10}; sprite->move(window, offset);
+
+Note : `DerivedSpriteClass` doit être une classe dérivée de `Sprite` qui implémente les méthodes virtuelles pures.
+
+
+   
+
+   
+
+
+   
+
+
+
+
